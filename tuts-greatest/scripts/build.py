@@ -131,6 +131,11 @@ def build_songs():
     for f in ("popculture_1.json", "popculture_2.json"):
         popc.update(load(f, {}))
     popc.update(load("popculture_manual.json", {}))  # hand fixes win; an empty list removes a song's entries
+    # YouTube video of the exact moment, keyed "rank-index": {"v": id, "vs": start seconds, "noembed": true if it can't be embedded}
+    av = {}
+    for f in ("assoc_videos_1.json", "assoc_videos_2.json", "assoc_videos_manual.json"):
+        av.update(load(f, {}))
+    avid = {k: {kk: vv for kk, vv in v.items() if kk in ("v", "vs", "noembed") and vv} for k, v in av.items() if v.get("v")}
     genres = {}
     for f in ("genres_1.json", "genres_2.json", "genres_manual.json"):  # manual fixes last, so they win
         genres.update(load(f, {}))
@@ -161,12 +166,12 @@ def build_songs():
             "album": am.get("album", ""), "cover": am.get("cover", ""),
             "img": rsimg.get(str(s["rank"]), ""),
             "fact": fx.get("fact", ""), "tags": fx.get("tags", []),
-            "pop": popc.get(str(s["rank"]), []),
+            "pop": [dict(a, **avid.get(f"{s['rank']}-{i}", {})) for i, a in enumerate(popc.get(str(s["rank"]), []))],
             "g": genres.get(str(s["rank"]), {}).get("g", ""), "sub": genres.get(str(s["rank"]), {}).get("sub", ""),
         })
     (SITE / "songs.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print("songs:", len(out), "with audio video:", sum(1 for x in out if x["yt"]), "with clip:", sum(1 for x in out if x["vid"]),
-          "with cover:", sum(1 for x in out if x["cover"]), "with facts:", sum(1 for x in out if x["fact"]), "with style:", sum(1 for x in out if x["g"]), "with pop culture:", sum(1 for x in out if x["pop"]))
+          "with cover:", sum(1 for x in out if x["cover"]), "with facts:", sum(1 for x in out if x["fact"]), "with style:", sum(1 for x in out if x["g"]), "with pop culture:", sum(1 for x in out if x["pop"]), "scene videos:", sum(1 for x in out for a in x["pop"] if a.get("v")))
     return out
 
 

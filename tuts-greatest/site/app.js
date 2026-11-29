@@ -14,7 +14,7 @@
   const missed = (r) => !!(marks[r] && marks[r].seen && !known(r));
   const fresh = (r) => !(marks[r] && marks[r].seen);
   // famous appearances in films, series, ads, memes
-  const popHTML = (x) => [...(x.pop || [])].sort((a, b) => (b.fame || 2) - (a.fame || 2)).map(a => `<p class="popc"><span class="pk">${a.kind === 'клип' ? '📺' : '🎬'} ${esc(a.kind)} <span class="pf" title="Насколько известно">${'★'.repeat(a.fame || 2)}</span></span> <b>«${esc(a.title)}»</b>${a.orig ? ` <span class="po">(${esc(a.orig)}${a.year ? ', ' + a.year : ''})</span>` : (a.year ? ` <span class="po">(${a.year})</span>` : '')} — ${esc(a.what)}</p>`).join('');
+  const popHTML = (x) => [...(x.pop || [])].sort((a, b) => (b.fame || 2) - (a.fame || 2)).map(a => `<p class="popc"><span class="pk">${a.kind === 'клип' ? '📺' : '🎬'} ${esc(a.kind)} <span class="pf" title="Насколько известно">${'★'.repeat(a.fame || 2)}</span></span> <b>«${esc(a.title)}»</b>${a.orig ? ` <span class="po">(${esc(a.orig)}${a.year ? ', ' + a.year : ''})</span>` : (a.year ? ` <span class="po">(${a.year})</span>` : '')} — ${esc(a.what)}${a.v ? ` <a class="pv" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(a.v)}${a.vs ? '&t=' + a.vs + 's' : ''}">▶ видео</a>` : ''}</p>`).join('');
   const thumb = (u, n) => (u || '').replace('600x600bb', `${n}x${n}bb`);
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -63,6 +63,7 @@
     }
     if (name === 'list') renderList();
     if (name === 'charts' && window.renderCharts) window.renderCharts();
+    if (name === 'scenes' && window.renderScenes) window.renderScenes();
     history.replaceState(null, '', '#' + name);
   }
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
@@ -300,6 +301,6 @@
     setMode(prefs.mode || 'audio');
     updateNote(); renderScore();
     const h = location.hash.slice(1);
-    if (['list', 'charts', 'cheat', 'format', 'playlists'].includes(h)) showTab(h);
+    if (['list', 'charts', 'scenes', 'cheat', 'format', 'playlists'].includes(h)) showTab(h);
   });
 })();

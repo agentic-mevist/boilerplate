@@ -20,6 +20,7 @@
     <button role="tab" data-tab="train" class="active">Тренажёр</button>
     <button role="tab" data-tab="list">500 песен</button>
     <button role="tab" data-tab="charts">Графики</button>
+    <button role="tab" data-tab="scenes">Сцены</button>
     <button role="tab" data-tab="playlists">Плейлисты</button>
     <button role="tab" data-tab="cheat">Шпаргалка</button>
     <button role="tab" data-tab="format">Формат</button>
@@ -167,6 +168,35 @@
   </section>
   <div class="tip" id="tip" hidden></div>
 
+  <!-- SCENES -->
+  <section id="tab-scenes" class="tab">
+    <div class="sintro">
+      <h2 class="ctitle">С чем ассоциируются песни</h2>
+      <p class="csub">Тот самый момент: сцены из фильмов и сериалов, выступления, мемы и знаменитые клипы. Сначала то, что знают все.</p>
+    </div>
+    <div class="controls">
+      <label>Известность
+        <select id="sFame">
+          <option value="3">★★★ Знают все</option>
+          <option value="2" selected>★★ и выше</option>
+        </select>
+      </label>
+      <label>Что
+        <select id="sKind">
+          <option value="all">Всё</option>
+          <option value="фильм">Фильмы</option>
+          <option value="сериал">Сериалы и мультфильмы</option>
+          <option value="клип">Клипы</option>
+          <option value="мем">Мемы</option>
+          <option value="ТВ-шоу">ТВ, церемонии, спорт, реклама</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" id="sGuess"> Угадайка: скрыть песню</label>
+    </div>
+    <div class="count" id="sCount"></div>
+    <div class="scenes" id="scenes"></div>
+  </section>
+
   <section id="tab-playlists" class="tab"><div class="doc" id="playlistsDoc">Загрузка…</div></section>
   <section id="tab-cheat" class="tab"><div class="doc" id="cheatDoc">Загрузка…</div></section>
   <section id="tab-format" class="tab"><div class="doc" id="formatDoc">Загрузка…</div></section>
@@ -175,5 +205,6 @@
 <footer class="foot">Неофициальный учебный проект. Рейтинг — Rolling Stone «The 500 Greatest Songs of All Time» (обновление 2024). Видео — YouTube, обложки — Apple Music.</footer>
 <script src="app.js"></script>
 <script src="charts.js"></script>
+<script src="scenes.js"></script>
 </body>
 </html>
