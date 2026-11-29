@@ -13,6 +13,8 @@
   const known = (r) => !!(marks[r] && marks[r].a && marks[r].s);
   const missed = (r) => !!(marks[r] && marks[r].seen && !known(r));
   const fresh = (r) => !(marks[r] && marks[r].seen);
+  // famous appearances in films, series, ads, memes
+  const popHTML = (x) => (x.pop || []).map(a => `<p class="popc"><span class="pk">🎬 ${esc(a.kind)}</span> <b>«${esc(a.title)}»</b>${a.orig ? ` <span class="po">(${esc(a.orig)}${a.year ? ', ' + a.year : ''})</span>` : (a.year ? ` <span class="po">(${a.year})</span>` : '')} — ${esc(a.what)}</p>`).join('');
   const thumb = (u, n) => (u || '').replace('600x600bb', `${n}x${n}bb`);
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -175,6 +177,7 @@
     $('#aArtist').textContent = cur.artist; $('#aSong').textContent = cur.song;
     $('#aMeta').innerHTML = (cur.cover && cur.img ? `<img class="mini" src="${esc(thumb(cur.cover, 100))}" alt="">` : '') + esc([cur.album ? 'Альбом: ' + cur.album : '', cur.year, cur.sub ? 'стиль: ' + cur.sub : ''].filter(Boolean).join(' · '));
     $('#aFact').textContent = cur.fact || '';
+    $('#aPop').innerHTML = popHTML(cur);
     const link = (mode === 'audio' || !cur.vid) ? cur.yt : cur.vid;
     $('#aLink').href = 'https://www.youtube.com/watch?v=' + link; $('#aLink').hidden = !link;
     $('#answer').hidden = false;
@@ -220,8 +223,9 @@
     if (t === 'left') l = l.filter(x => !known(x.rank));
     else if (t === 'miss') l = l.filter(x => missed(x.rank));
     else if (t === 'known') l = l.filter(x => known(x.rank));
+    else if (t === 'film') l = l.filter(x => (x.pop || []).length || (x.tags || []).includes('film'));
     else if (t !== 'all') l = l.filter(x => (x.tags || []).includes(t));
-    if (q) l = l.filter(x => [x.artist, x.song, x.album, x.fact, x.writers, x.sub, GENRES[x.g]].join(' ').toLowerCase().includes(q));
+    if (q) l = l.filter(x => [x.artist, x.song, x.album, x.fact, x.writers, x.sub, GENRES[x.g], ...(x.pop || []).map(a => [a.title, a.orig, a.what].join(' '))].join(' ').toLowerCase().includes(q));
     const sort = $('#lSort').value, yr = (x) => +String(x.year).slice(0, 4);
     if (sort !== 'rank') l = [...l].sort((a, b) => (sort === 'year' ? yr(a) - yr(b) : yr(b) - yr(a)) || a.rank - b.rank);
     const perYear = {}; l.forEach(x => { perYear[yr(x)] = (perYear[yr(x)] || 0) + 1; });
@@ -243,6 +247,7 @@
           <div class="what">${esc(x.song)}</div>
           <div class="meta">${x.cover && x.img ? `<img class="mini" loading="lazy" src="${esc(thumb(x.cover, 100))}" alt="">` : ''}${esc([x.album, x.year].filter(Boolean).join(' · '))}${x.sub ? ` · <span class="gchip" title="${esc(GENRES[x.g] || '')}">${esc(x.sub)}</span>` : ''}</div>
           ${x.fact ? `<p class="f">${esc(x.fact)}</p>` : ''}
+          ${popHTML(x)}
           ${(x.tags || []).length ? `<div class="tags">${x.tags.map(g => `<span class="tag">${esc(TAGS[g] || g)}</span>`).join('')}</div>` : ''}
           <div class="row">
             ${x.yt ? `<button class="btn small play" data-id="${esc(x.yt)}">▶ Слушать</button>` : ''}
@@ -276,7 +281,7 @@
   $('#lSearch').oninput = () => { clearTimeout(tmr); tmr = setTimeout(renderList, 200); };
   $('#lDecade').onchange = renderList; $('#lTag').onchange = renderList; $('#lPack').onchange = renderList; $('#lSort').onchange = renderList; $('#lGenre').onchange = renderList;
 
-  window.GROOVE = { songs: () => S, known, esc, thumb, GENRES, gorder: () => GORDER, refresh: () => { fillRanges(); renderScore(); updateNote(); } };
+  window.GROOVE = { songs: () => S, known, esc, thumb, popHTML, GENRES, gorder: () => GORDER, refresh: () => { fillRanges(); renderScore(); updateNote(); } };
 
   // ---------- init ----------
   fetch('songs.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {

@@ -239,6 +239,7 @@
         <div class="aartist">${esc(x.artist)}</div>
         <div class="asong">${esc(x.song)}</div>
         ${x.fact ? `<p class="fact">${esc(x.fact)}</p>` : ''}
+        ${G().popHTML(x)}
         <div class="row">
           ${x.yt ? `<button class="btn small red pplay" data-id="${esc(x.yt)}">▶ Слушать</button>` : ''}
           <button class="btn small" data-year="${yr(x)}">Все песни ${yr(x)} года</button>

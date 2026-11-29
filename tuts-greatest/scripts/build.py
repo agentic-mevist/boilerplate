@@ -127,6 +127,10 @@ def build_songs():
     facts = {}
     for f in ("facts_1.json", "facts_2.json"):
         facts.update(load(f, {}))
+    popc = {}
+    for f in ("popculture_1.json", "popculture_2.json"):
+        popc.update(load(f, {}))
+    popc.update(load("popculture_manual.json", {}))  # hand fixes win; an empty list removes a song's entries
     genres = {}
     for f in ("genres_1.json", "genres_2.json", "genres_manual.json"):  # manual fixes last, so they win
         genres.update(load(f, {}))
@@ -157,11 +161,12 @@ def build_songs():
             "album": am.get("album", ""), "cover": am.get("cover", ""),
             "img": rsimg.get(str(s["rank"]), ""),
             "fact": fx.get("fact", ""), "tags": fx.get("tags", []),
+            "pop": popc.get(str(s["rank"]), []),
             "g": genres.get(str(s["rank"]), {}).get("g", ""), "sub": genres.get(str(s["rank"]), {}).get("sub", ""),
         })
     (SITE / "songs.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print("songs:", len(out), "with audio video:", sum(1 for x in out if x["yt"]), "with clip:", sum(1 for x in out if x["vid"]),
-          "with cover:", sum(1 for x in out if x["cover"]), "with facts:", sum(1 for x in out if x["fact"]), "with style:", sum(1 for x in out if x["g"]))
+          "with cover:", sum(1 for x in out if x["cover"]), "with facts:", sum(1 for x in out if x["fact"]), "with style:", sum(1 for x in out if x["g"]), "with pop culture:", sum(1 for x in out if x["pop"]))
     return out
 
 
@@ -199,7 +204,6 @@ def auto_cheat(songs):
         L.append("\n**Самые частые поджанры:** " + ", ".join(f"{k} ({v})" for k, v in subs.most_common(20)) + ".")
     for tag, title in [("cover", "Каверы: песня в рейтинге — не оригинал (важно для механики «узнай оригинал по каверу»)"),
                        ("covered", "У песни есть знаменитый кавер"),
-                       ("film", "Песни, связанные с кино, сериалами и рекламой"),
                        ("riff", "Знаменитые риффы, интро и басовые линии — узнаются за 2–3 секунды"),
                        ("sample", "Сэмплы: на чём построены и кого сэмплировали")]:
         xs = [x for x in songs if tag in x["tags"]]
@@ -212,6 +216,23 @@ def auto_cheat(songs):
     L.append("| # | Песня | Исполнитель | Год |\n|---|---|---|---|")
     for x in songs[:100]:
         L.append(f"| {x['rank']} | {x['song']} | {x['artist']} | {x['year']} |")
+    # famous appearances in films, series, ads and memes — at the very end of the cheat sheet
+    apps = [(x, a) for x in songs for a in x.get("pop", [])]
+    if apps:
+        L.append(f"\n## Известные появления: кино, сериалы, реклама, мемы ({len({x['rank'] for x, _ in apps})} песен)\n")
+        L.append("Сцены и случаи, о которых могут спросить: «в каком фильме звучит…», «кто пел это в сериале…». Внутри раздела — по месту в рейтинге.\n")
+        order = ["фильм", "сериал", "мультфильм", "ТВ-шоу", "церемония", "реклама", "мем", "спорт", "игра"]
+        heads = {"фильм": "Фильмы", "сериал": "Сериалы", "мультфильм": "Мультфильмы", "ТВ-шоу": "ТВ-шоу", "церемония": "Церемонии и события",
+                 "реклама": "Реклама", "мем": "Мемы и интернет", "спорт": "Спорт и стадионы", "игра": "Игры"}
+        kinds = order + sorted({a["kind"] for _, a in apps} - set(order))
+        for k in kinds:
+            xs = sorted([(x, a) for x, a in apps if a["kind"] == k], key=lambda t: t[0]["rank"])
+            if not xs:
+                continue
+            L.append(f"\n### {heads.get(k, k)} ({len(xs)})\n")
+            for x, a in xs:
+                src = f"«{a['title']}»" + (f" ({a['orig']}, {a['year']})" if a.get("orig") and a.get("year") else (f" ({a['orig']})" if a.get("orig") else (f" ({a['year']})" if a.get("year") else "")))
+                L.append(f"- **#{x['rank']} {x['song']}** — {x['artist']}. {src}: {a['what']}")
     return "\n".join(L)
 
 
