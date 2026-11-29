@@ -238,7 +238,8 @@ def auto_cheat(songs):
             for x, a in xs:
                 extra = ", ".join(str(v) for v in (a.get("orig"), a.get("year")) if v)
                 src = f"{kind_name.get(a['kind'], a['kind'])} «{a['title']}»" + (f" ({extra})" if extra else "")
-                L.append(f"- **#{x['rank']} {x['song']}** — {x['artist']}. {src}: {a['what']}")
+                vid = f" [▶ видео](https://www.youtube.com/watch?v={a['v']}{'&t=' + str(a['vs']) + 's' if a.get('vs') else ''})" if a.get("v") else ""
+                L.append(f"- **#{x['rank']} {x['song']}** — {x['artist']}. {src}: {a['what']}{vid}")
     return "\n".join(L)
 
 

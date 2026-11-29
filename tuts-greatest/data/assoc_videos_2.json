@@ -1,0 +1,418 @@
+{
+ "189-0": {
+  "v": "pDyl6I6ESSw",
+  "title": "Space Oddity",
+  "channel": "Chris Hadfield",
+  "match": "exact",
+  "noembed": false
+ },
+ "202-0": {
+  "v": "lgRkMyW_J5U",
+  "title": "Moulin Rouge! (2/5) Movie CLIP - Your Song (2001) HD",
+  "channel": "Movieclips",
+  "match": "exact",
+  "noembed": false
+ },
+ "205-0": {
+  "v": "C-u5WLJ9Yk4",
+  "title": "Britney Spears - ...Baby One More Time (Official Video)",
+  "channel": "BritneySpearsVEVO",
+  "match": "exact",
+  "noembed": false
+ },
+ "213-0": {
+  "v": "3jlhiweVZ1I",
+  "title": "Full Metal Jacket - end credits",
+  "channel": "Heisenberg",
+  "match": "close",
+  "noembed": false
+ },
+ "213-1": {
+  "v": "YgbxtjQ9pVk",
+  "title": "MERCREDI : Paint It Black par Jenna Ortega",
+  "channel": "Netflix France",
+  "match": "exact",
+  "noembed": false
+ },
+ "216-0": {
+  "v": "FLB1ftUhkN4",
+  "title": "Elvis Presley - Scene from \"Jailhouse Rock\" (MGM 1957)",
+  "channel": "TimothySideburns",
+  "match": "close",
+  "noembed": false
+ },
+ "219-0": {
+  "v": "cwMgPNShi_s",
+  "vs": 80,
+  "title": "Jerry Sings 'Free Fallin' by Tom Petty | Jerry Maguire (1996) | Tom Cruise",
+  "channel": "The Film Scene",
+  "match": "exact",
+  "noembed": false
+ },
+ "223-0": {
+  "v": "gOMhN-hfMtY",
+  "title": "Eminem - Stan (Long Version) ft. Dido",
+  "channel": "EminemVEVO",
+  "match": "close",
+  "noembed": false
+ },
+ "224-0": {
+  "v": "1Z6MJIjCJ20",
+  "title": "Goodfellas - Layla Scene - HQ",
+  "channel": "Lord_Vaerox",
+  "match": "close",
+  "noembed": false
+ },
+ "225-0": {
+  "v": "xLVsAXqd0dA",
+  "title": "Both Sides Now (Joni Mitchell) | Love Actually | TUNE",
+  "channel": "TUNE - Musical Moments",
+  "match": "exact",
+  "noembed": false
+ },
+ "226-0": {
+  "v": "1hyEnE1SwQA",
+  "title": "(500) Days of Summer- \"I love the Smiths\" scene",
+  "channel": "Ika Fransisca Maria",
+  "match": "close",
+  "noembed": false
+ },
+ "227-0": {
+  "v": "J1eBS8avHrg",
+  "title": "Forrest Gump Fortunate Son Vietnam Intro [HD]",
+  "channel": "Flashpoint Studios",
+  "match": "close",
+  "noembed": false
+ },
+ "228-0": {
+  "v": "4m1EFMoRFvY",
+  "title": "Beyoncé - Single Ladies (Put a Ring on It) (Video Version)",
+  "channel": "BeyoncéVEVO",
+  "match": "exact",
+  "noembed": false
+ },
+ "228-2": {
+  "v": "u2LZJvAxRYQ",
+  "title": "Kanye, Imma let you finish",
+  "channel": "k",
+  "match": "close",
+  "noembed": false
+ },
+ "240-0": {
+  "v": "HlBYdiXdUa8",
+  "title": "I Want It That Way | Brooklyn Nine-Nine",
+  "channel": "Brooklyn Nine-Nine",
+  "match": "exact",
+  "noembed": false
+ },
+ "242-0": {
+  "v": "2R-5hI93tV0",
+  "title": "Top Gun (1986) - Goose Sings Great Balls Of Fire & Carole Talked about Penny Benjamin",
+  "channel": "Food For Watch",
+  "match": "close",
+  "noembed": false
+ },
+ "242-1": {
+  "v": "EiFWUUUjhDQ",
+  "title": "Top Gun: Maverick (2022) - Great Balls of Fire Scene | Movieclips",
+  "channel": "Movieclips",
+  "match": "exact",
+  "noembed": false
+ },
+ "245-0": {
+  "v": "z5rRZdiu1UE",
+  "title": "Beastie Boys - Sabotage (Official Music Video)",
+  "channel": "BeastieBoysVEVO",
+  "match": "exact",
+  "noembed": false
+ },
+ "256-0": {
+  "v": "yXnk3n-qNrI",
+  "title": "Stranger Things 4 | Eddie Munson's Upside Down Guitar Scene | Netflix",
+  "channel": "Stranger Things",
+  "match": "exact",
+  "noembed": false
+ },
+ "264-0": {
+  "v": "-r7wF9JlszM",
+  "title": "\"Let's Get It On\"  Jack Black in High Fidelity",
+  "channel": "Rich Mullinax",
+  "match": "close",
+  "noembed": false
+ },
+ "268-0": {
+  "v": "jkAkmL8_JKQ",
+  "vs": 163,
+  "title": "National Lampoon's Animal House | Toga Party Scene (John Belushi)",
+  "channel": "Universal Pictures",
+  "match": "exact",
+  "noembed": false
+ },
+ "269-0": {
+  "v": "p6jDO4z43to",
+  "title": "Pottery Wheel Love Scene | Ghost",
+  "channel": "NOW ROMANCE",
+  "match": "exact",
+  "noembed": false
+ },
+ "273-0": {
+  "v": "kmpZyofb0Uc",
+  "title": "Hugh Grant & Nichoulas Hoult Cringe Singing Scene: Killing Me Softly | About a Boy (2002) | TUNE",
+  "channel": "TUNE - Musical Moments",
+  "match": "exact",
+  "noembed": false
+ },
+ "286-0": {
+  "v": "QRoWiTcO7dk",
+  "title": "Mamma Mia! (2008) - Dancing Queen Scene (3/10) | Movieclips",
+  "channel": "Movieclips",
+  "match": "exact",
+  "noembed": false
+ },
+ "291-0": {
+  "v": "qgMYhTQG4LQ",
+  "title": "Hangover - In the air tonight with Mike Tyson (HD - 720p)",
+  "channel": "texeratx texeratx",
+  "match": "close",
+  "noembed": false
+ },
+ "291-1": {
+  "v": "-aMCzRj3Syg",
+  "title": "Miami Vice - In The Air Tonight Scene [HD]",
+  "channel": "Miami Vice",
+  "match": "exact",
+  "noembed": false
+ },
+ "291-2": {
+  "v": "OwFaUCul9YI",
+  "title": "Cadburys Dairy Milk - \"Gorilla\" (2007, UK) [HD Upscale]",
+  "channel": "LB Originals",
+  "match": "close",
+  "noembed": false
+ },
+ "295-0": {
+  "v": "mR3jnW2kcUs",
+  "title": "CSI:MIAMI Intro",
+  "channel": "CLYDESIDEOFFICIAL",
+  "match": "close",
+  "noembed": false
+ },
+ "295-1": {
+  "v": "7uW47jWLMiY",
+  "title": "YEEEEAAAAHHHH!!!!!",
+  "channel": "Swannerator",
+  "match": "close",
+  "noembed": false
+ },
+ "299-0": {
+  "v": "DCTbr3vjb6I",
+  "title": "“I Put A Spell On You” By Bette Midler, Sarah Jessica Parker & Kathy Najimy | Hocus Pocus",
+  "channel": "Freeform",
+  "match": "exact",
+  "noembed": false
+ },
+ "309-0": {
+  "v": "Ce_BXD_ONQ8",
+  "title": "Ain't No Sunshine | Notting Hill | Screen Bites",
+  "channel": "Screen Bites",
+  "match": "exact",
+  "noembed": false
+ },
+ "311-0": {
+  "v": "YPfdSu6wO08",
+  "title": "The Big Lebowski | Bowling With 'The Jesus'",
+  "channel": "Focus Features",
+  "match": "exact",
+  "noembed": false
+ },
+ "318-0": {
+  "v": "yNACwSBfRko",
+  "vs": 288,
+  "title": "Young Forrest Inspired Elvis' Dancing | Forrest Gump",
+  "channel": "NOW PLAYING",
+  "match": "exact",
+  "noembed": false
+ },
+ "326-0": {
+  "v": "qekXqURp-Ss",
+  "title": "Trainspotting 1996 Opening scene 4K HDR",
+  "channel": "FilmClips",
+  "match": "close",
+  "noembed": false
+ },
+ "333-0": {
+  "v": "Brq-exSvB7Q",
+  "title": "Tom Holland's \"Umbrella\" | Lip Sync Battle",
+  "channel": "Comedy Central Asia",
+  "match": "exact",
+  "noembed": false
+ },
+ "342-0": {
+  "v": "a3bI7kbVBwM",
+  "title": "Shrek (2001) - Now I'm a Believer Scene (10/10) | Movieclips",
+  "channel": "Movieclips",
+  "match": "exact",
+  "noembed": false
+ },
+ "345-0": {
+  "v": "aNNdVZ-mVy4",
+  "title": "IRON MAN (2008) Movie Clip - \"I Am Iron Man\" Ending Scene |FULL HD| Robert Downey Jr. Marvel",
+  "channel": "JoBlo Superheroes",
+  "match": "close",
+  "noembed": false
+ },
+ "354-0": {
+  "v": "qVId_hDAvHw",
+  "title": "X-MEN: APOCALYPSE (2016) Quicksilver Saves Everyone in Exploding Mansion [HD] Evan Peters",
+  "channel": "JoBlo Superheroes",
+  "match": "exact",
+  "noembed": false
+ },
+ "354-1": {
+  "v": "qeMFqkcPYcg",
+  "title": "Eurythmics, Annie Lennox, Dave Stewart - Sweet Dreams (Are Made Of This) (Official Video)",
+  "channel": "EurythmicsVEVO",
+  "match": "exact",
+  "noembed": false
+ },
+ "373-0": {
+  "v": "uxpDa-c-4Mc",
+  "title": "Drake - Hotline Bling",
+  "channel": "DrakeVEVO",
+  "match": "close",
+  "noembed": false
+ },
+ "383-0": {
+  "v": "OZTnJiH97pM",
+  "title": "Get Out (Redbone Scene)",
+  "channel": "Robins Zaine",
+  "match": "close",
+  "noembed": false
+ },
+ "407-0": {
+  "v": "nZyUGd2jYLE",
+  "title": "When FREE BIRD kicks in || Kingsman: The Secret Service - Church Battle Royale",
+  "channel": "Kingsman",
+  "match": "close",
+  "noembed": false
+ },
+ "407-1": {
+  "v": "pTSiQCYQuvA",
+  "title": "Forrest Gump - Jenny Scene - Lynyrd Skynyrd",
+  "channel": "Jona Tiba",
+  "match": "close",
+  "noembed": false
+ },
+ "408-0": {
+  "v": "yJDHkjXBtcU",
+  "title": "Guardians Of The Galaxy Vol. 2-\"Father And Son\" Scene",
+  "channel": "bluelimosine",
+  "match": "close",
+  "noembed": false
+ },
+ "421-0": {
+  "v": "U_IOTMu5zDE",
+  "title": "Charmed  (1998–2006) - Season 1 Opening credits 4K",
+  "channel": "Classic TV Zone",
+  "match": "close",
+  "noembed": false
+ },
+ "426-0": {
+  "v": "f9573kGBtuE",
+  "title": "Nicki Minaj Sings 'Super Bass' with Sophia Grace (Full Version)",
+  "channel": "TheEllenShow",
+  "match": "exact",
+  "noembed": false
+ },
+ "427-0": {
+  "v": "Q0IGepU7ICc",
+  "title": "The Wedding Singer - Rapper's Delight (Ellen Albertini Dow)",
+  "channel": "moviescenes4u",
+  "match": "close",
+  "noembed": false
+ },
+ "436-0": {
+  "v": "AsBsBU3vn6M",
+  "title": "\"Call Me Maybe\" by Carly Rae Jepsen - Feat. Justin Bieber, Selena, Ashley Tisdale & MORE!",
+  "channel": "LexLos",
+  "match": "exact",
+  "noembed": false
+ },
+ "445-0": {
+  "v": "LAIKwzzc0d4",
+  "title": "Billy Elliot | Intro | Cosmic Dancer",
+  "channel": "ReplicaPropStore",
+  "match": "close",
+  "noembed": false
+ },
+ "447-0": {
+  "v": "2Q_ZzBGPdqE",
+  "title": "The Beatles - Help!",
+  "channel": "TheBeatlesVEVO",
+  "match": "exact",
+  "noembed": false
+ },
+ "449-0": {
+  "v": "lc79w7ajJGY",
+  "title": "more cowbell-snl sketch christofer walken,will farrel",
+  "channel": "fariaz islam",
+  "match": "close",
+  "noembed": false
+ },
+ "453-0": {
+  "v": "hHcyJPTTn9w",
+  "title": "Missy Elliott - The Rain (Supa Dupa Fly) [Official Music Video]",
+  "channel": "Missy Elliott",
+  "match": "exact",
+  "noembed": false
+ },
+ "455-0": {
+  "v": "1RBwoUbvxx0",
+  "title": "Fear and Loathing in Las Vegas (6/10) Movie CLIP - White Rabbit (1998) HD",
+  "channel": "Movieclips",
+  "match": "exact",
+  "noembed": false
+ },
+ "475-0": {
+  "v": "OAwaNWGLM0c",
+  "title": "Janet Jackson - Rhythm Nation",
+  "channel": "JanetJacksonVEVO",
+  "match": "exact",
+  "noembed": false
+ },
+ "482-0": {
+  "v": "qrO4YZeyl0I",
+  "title": "Lady Gaga - Bad Romance (Official Music Video)",
+  "channel": "LadyGagaVEVO",
+  "match": "exact",
+  "noembed": false
+ },
+ "484-0": {
+  "v": "kemivUKb4f4",
+  "title": "Weezer - Buddy Holly (Official Music Video)",
+  "channel": "WeezerVEVO",
+  "match": "exact",
+  "noembed": false
+ },
+ "490-0": {
+  "v": "3PXKfYMd1-g",
+  "title": "Old Town Road ( Cowboy Tik Tok Compilation)",
+  "channel": "Memes Supplier",
+  "match": "close",
+  "noembed": false
+ },
+ "494-0": {
+  "v": "n2VxvcK5uVk",
+  "title": "Fight Club. (1999) - Ending Scene  ('Where Is My Mind')",
+  "channel": "V HUMAN",
+  "match": "close",
+  "noembed": false
+ },
+ "496-0": {
+  "v": "J9BZuizEOzY",
+  "title": "How to Lose a Guy in 10 Days: You’re so vain (HD CLIP)",
+  "channel": "Binge Society",
+  "match": "exact",
+  "noembed": false
+ }
+}
