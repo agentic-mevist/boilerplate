@@ -14,7 +14,7 @@
   const missed = (r) => !!(marks[r] && marks[r].seen && !known(r));
   const fresh = (r) => !(marks[r] && marks[r].seen);
   // famous appearances in films, series, ads, memes
-  const popHTML = (x) => (x.pop || []).map(a => `<p class="popc"><span class="pk">🎬 ${esc(a.kind)}</span> <b>«${esc(a.title)}»</b>${a.orig ? ` <span class="po">(${esc(a.orig)}${a.year ? ', ' + a.year : ''})</span>` : (a.year ? ` <span class="po">(${a.year})</span>` : '')} — ${esc(a.what)}</p>`).join('');
+  const popHTML = (x) => [...(x.pop || [])].sort((a, b) => (b.fame || 2) - (a.fame || 2)).map(a => `<p class="popc"><span class="pk">${a.kind === 'клип' ? '📺' : '🎬'} ${esc(a.kind)} <span class="pf" title="Насколько известно">${'★'.repeat(a.fame || 2)}</span></span> <b>«${esc(a.title)}»</b>${a.orig ? ` <span class="po">(${esc(a.orig)}${a.year ? ', ' + a.year : ''})</span>` : (a.year ? ` <span class="po">(${a.year})</span>` : '')} — ${esc(a.what)}</p>`).join('');
   const thumb = (u, n) => (u || '').replace('600x600bb', `${n}x${n}bb`);
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -224,6 +224,7 @@
     else if (t === 'miss') l = l.filter(x => missed(x.rank));
     else if (t === 'known') l = l.filter(x => known(x.rank));
     else if (t === 'film') l = l.filter(x => (x.pop || []).length || (x.tags || []).includes('film'));
+    else if (t === 'famous') l = l.filter(x => (x.pop || []).some(a => (a.fame || 2) >= 3));
     else if (t !== 'all') l = l.filter(x => (x.tags || []).includes(t));
     if (q) l = l.filter(x => [x.artist, x.song, x.album, x.fact, x.writers, x.sub, GENRES[x.g], ...(x.pop || []).map(a => [a.title, a.orig, a.what].join(' '))].join(' ').toLowerCase().includes(q));
     const sort = $('#lSort').value, yr = (x) => +String(x.year).slice(0, 4);

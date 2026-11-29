@@ -216,22 +216,23 @@ def auto_cheat(songs):
     L.append("| # | Песня | Исполнитель | Год |\n|---|---|---|---|")
     for x in songs[:100]:
         L.append(f"| {x['rank']} | {x['song']} | {x['artist']} | {x['year']} |")
-    # famous appearances in films, series, ads and memes — at the very end of the cheat sheet
+    # famous associations (films, series, music videos, ads, memes) — at the very end, most famous first
     apps = [(x, a) for x in songs for a in x.get("pop", [])]
     if apps:
-        L.append(f"\n## Известные появления: кино, сериалы, реклама, мемы ({len({x['rank'] for x, _ in apps})} песен)\n")
-        L.append("Сцены и случаи, о которых могут спросить: «в каком фильме звучит…», «кто пел это в сериале…». Внутри раздела — по месту в рейтинге.\n")
-        order = ["фильм", "сериал", "мультфильм", "ТВ-шоу", "церемония", "реклама", "мем", "спорт", "игра"]
-        heads = {"фильм": "Фильмы", "сериал": "Сериалы", "мультфильм": "Мультфильмы", "ТВ-шоу": "ТВ-шоу", "церемония": "Церемонии и события",
-                 "реклама": "Реклама", "мем": "Мемы и интернет", "спорт": "Спорт и стадионы", "игра": "Игры"}
-        kinds = order + sorted({a["kind"] for _, a in apps} - set(order))
-        for k in kinds:
-            xs = sorted([(x, a) for x, a in apps if a["kind"] == k], key=lambda t: t[0]["rank"])
+        kind_name = {"фильм": "фильм", "сериал": "сериал", "мультфильм": "мультфильм", "ТВ-шоу": "ТВ-шоу", "церемония": "событие",
+                     "реклама": "реклама", "мем": "мем", "спорт": "спорт", "игра": "игра", "клип": "клип"}
+        L.append(f"\n## С чем ассоциируются песни: кино, сериалы, клипы, мемы ({len({x['rank'] for x, _ in apps})} песен)\n")
+        L.append("Сцены и случаи, о которых могут спросить: «в каком фильме звучит…», «чей это знаменитый клип…». "
+                 "Отсортировано по известности ассоциации, внутри — по месту в рейтинге.\n")
+        tiers = [(3, "★★★ Знают все"), (2, "★★ Хорошо известные"), (1, "★ Для знатоков")]
+        for fame, head in tiers:
+            xs = sorted([(x, a) for x, a in apps if int(a.get("fame") or 2) == fame], key=lambda t: t[0]["rank"])
             if not xs:
                 continue
-            L.append(f"\n### {heads.get(k, k)} ({len(xs)})\n")
+            L.append(f"\n### {head} ({len(xs)})\n")
             for x, a in xs:
-                src = f"«{a['title']}»" + (f" ({a['orig']}, {a['year']})" if a.get("orig") and a.get("year") else (f" ({a['orig']})" if a.get("orig") else (f" ({a['year']})" if a.get("year") else "")))
+                extra = ", ".join(str(v) for v in (a.get("orig"), a.get("year")) if v)
+                src = f"{kind_name.get(a['kind'], a['kind'])} «{a['title']}»" + (f" ({extra})" if extra else "")
                 L.append(f"- **#{x['rank']} {x['song']}** — {x['artist']}. {src}: {a['what']}")
     return "\n".join(L)
 

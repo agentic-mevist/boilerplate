@@ -192,3 +192,4 @@ input[type=search]{flex:1;min-width:200px}
 .popc{font-size:14px;margin:6px 0 0;line-height:1.45}
 .popc .pk{font:800 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:3px 5px;margin-right:2px;white-space:nowrap;vertical-align:1px}
 .popc .po{color:var(--mute)}
+.popc .pf{letter-spacing:0;margin-left:3px}
