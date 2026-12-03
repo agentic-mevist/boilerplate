@@ -304,6 +304,19 @@
   "credit": "Клод Моне, 1875. Wikimedia Commons, общественное достояние"
  },
  {
+  "id": "pnt-028",
+  "img": "art-monet-train.jpg",
+  "author_ru": "Клод Моне",
+  "title_ru": "Поезд в снегу",
+  "title_orig": "Le Train dans la neige",
+  "year": 1875,
+  "museum": "Музей Мармоттан-Моне, Париж",
+  "hooks": [
+   "Паровоз с жёлтыми фарами на станции Аржантёй — Моне любил дым и пар поездов."
+  ],
+  "credit": "Клод Моне, 1875. Wikimedia Commons, общественное достояние"
+ },
+ {
   "id": "pnt-029",
   "img": "art-pissarro.jpg",
   "author_ru": "Камиль Писсарро",
