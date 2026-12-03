@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Зимняя классика · подготовка к Мозгобойне</title>
+<meta name="theme-color" content="#0d1b2e">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brandrow">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">❄</span>
+      <div>
+        <h1>Зимняя <span>классика</span></h1>
+        <p class="sub">Мозгобойня · Бали · тренажёр команды</p>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="quiz" class="active">Вопросы</button>
+    <button role="tab" data-tab="game">Игра 7×7</button>
+    <button role="tab" data-tab="music">Музыка</button>
+    <button role="tab" data-tab="art">Картины</button>
+    <button role="tab" data-tab="films">Кино</button>
+    <button role="tab" data-tab="cheat">Шпаргалка</button>
+    <button role="tab" data-tab="format">Формат</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ QUESTIONS ============ -->
+  <section id="tab-quiz" class="tab active" role="tabpanel">
+    <div class="panel">
+      <div class="chips" id="tourChips"></div>
+      <div class="controls">
+        <label>Тема <select id="qTopic"></select></label>
+        <label>Сложность <select id="qLevel">
+          <option value="all">любая</option><option value="1">лёгкие</option><option value="2">средние</option><option value="3">сложные</option>
+        </select></label>
+        <label>Какие <select id="qWhich">
+          <option value="all">все</option><option value="fresh">ещё не было</option><option value="miss">не знал</option><option value="left">все, кроме «знал»</option>
+        </select></label>
+        <button class="btn ghost" id="qViewBtn" title="Карточки или список">☰ Списком</button>
+      </div>
+      <div class="score" id="qScore"></div>
+    </div>
+
+    <div id="qCardView">
+      <article class="card" id="qCard">
+        <div class="meta" id="qMeta"></div>
+        <figure class="qfig" id="qFig" hidden><img id="qImg" alt=""><figcaption id="qImgCap"></figcaption></figure>
+        <p class="question" id="qText"></p>
+        <div class="row">
+          <button class="btn primary" id="qReveal">Показать ответ <kbd>Пробел</kbd></button>
+        </div>
+        <div class="answer" id="qAnswer" hidden>
+          <p class="ans"><span class="lbl">Ответ</span> <strong id="qAns"></strong></p>
+          <p class="acc" id="qAcc"></p>
+          <p class="hint" id="qHint"></p>
+          <p class="fact" id="qFact"></p>
+          <p class="src" id="qSrc"></p>
+          <div class="row marks">
+            <button class="btn good" id="qKnew">✓ Знал <kbd>1</kbd></button>
+            <button class="btn bad" id="qMiss">✗ Не знал <kbd>2</kbd></button>
+            <button class="btn ghost" id="qNext">Дальше → <kbd>→</kbd></button>
+          </div>
+        </div>
+        <div class="deck" id="qDeck"></div>
+      </article>
+    </div>
+    <div id="qListView" hidden>
+      <p class="muted" id="qListCount"></p>
+      <div id="qList"></div>
+    </div>
+  </section>
+
+  <!-- ============ GAME 7x7 ============ -->
+  <section id="tab-game" class="tab" role="tabpanel">
+    <div class="panel">
+      <h2 class="h2">Тренировочная игра 7×7</h2>
+      <p class="muted">Как на настоящей Мозгобойне: 1 — разминка, 2 — три факта, 3 — музыка, 4 — механика, 5 — картинки, 6 — текст посложнее, 7 — блиц со ставками. После каждого тура — ответы и подсчёт. Вопросы каждый раз собираются заново из базы.</p>
+      <div class="controls">
+        <label>Время на вопрос <select id="gTime">
+          <option value="0">без таймера</option><option value="30">30 с</option><option value="60" selected>60 с</option>
+        </select></label>
+        <label>Вопросы <select id="gPool">
+          <option value="fresh">сначала те, что ещё не было</option><option value="all">любые</option>
+        </select></label>
+        <button class="btn primary" id="gStart">❄ Собрать игру</button>
+      </div>
+    </div>
+    <div id="gStage"></div>
+  </section>
+
+  <!-- ============ MUSIC ============ -->
+  <section id="tab-music" class="tab" role="tabpanel">
+    <div class="panel">
+      <div class="controls">
+        <label>Песни <select id="mGroup">
+          <option value="all">все</option><option value="ru">русские и советские</option><option value="en">зарубежные</option><option value="classic">классика и саундтреки</option><option value="cartoon">из мультфильмов</option>
+        </select></label>
+        <label>Известность <select id="mFame">
+          <option value="all">любая</option><option value="3">★★★ знают все</option><option value="2">★★ и выше</option>
+        </select></label>
+        <label>Какие <select id="mWhich">
+          <option value="all">все</option><option value="left">не угаданные</option><option value="miss">только ошибки</option>
+        </select></label>
+        <label>Откуда <select id="mStart">
+          <option value="0">с начала</option><option value="mid" selected>середина</option><option value="random">случайно</option>
+        </select></label>
+        <label>Длина <select id="mLen">
+          <option value="5">5 с</option><option value="10">10 с</option><option value="20" selected>20 с</option><option value="0">целиком</option>
+        </select></label>
+      </div>
+      <div class="score" id="mScore"></div>
+    </div>
+    <article class="card">
+      <div class="screen" id="mScreen">
+        <div class="cover" id="mCover"><span>♪</span><p id="mPlaceholder">Нажмите «Следующий трек»</p></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="mNext">▶ Следующий трек</button>
+        <button class="btn ghost" id="mReplay" disabled>↻ Ещё раз</button>
+        <button class="btn ghost" id="mReveal" disabled>Показать ответ</button>
+      </div>
+      <p class="muted" id="mRound"></p>
+      <div class="answer" id="mAnswer" hidden>
+        <p class="ans"><strong id="mArtist"></strong> — <span id="mTitle"></span></p>
+        <p class="acc" id="mMeta"></p>
+        <div class="fact" id="mFacts"></div>
+        <div class="row marks">
+          <button class="btn good" id="mGot">✓ Угадал</button>
+          <button class="btn bad" id="mMissBtn">✗ Не угадал</button>
+          <a class="btn ghost" id="mLink" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      </div>
+    </article>
+    <details class="panel list">
+      <summary>Весь список песен</summary>
+      <div class="controls"><input type="search" id="mSearch" placeholder="Поиск по песням"></div>
+      <div id="mList"></div>
+    </details>
+  </section>
+
+  <!-- ============ PAINTINGS ============ -->
+  <section id="tab-art" class="tab" role="tabpanel">
+    <div class="panel">
+      <p class="muted">Зимние картины для тура с картинками: угадайте художника и название, потом откройте ответ.</p>
+      <div class="controls">
+        <label>Какие <select id="pWhich">
+          <option value="all">все</option><option value="left">не угаданные</option><option value="miss">только ошибки</option>
+        </select></label>
+        <button class="btn ghost" id="pViewBtn">▦ Галерея</button>
+      </div>
+      <div class="score" id="pScore"></div>
+    </div>
+    <div id="pCardView">
+      <article class="card">
+        <figure class="qfig big"><img id="pImg" alt="Картина"></figure>
+        <div class="row">
+          <button class="btn primary" id="pReveal">Показать ответ <kbd>Пробел</kbd></button>
+        </div>
+        <div class="answer" id="pAnswer" hidden>
+          <p class="ans"><strong id="pAuthor"></strong> — «<span id="pTitle"></span>»</p>
+          <p class="acc" id="pMeta"></p>
+          <div class="fact" id="pHooks"></div>
+          <p class="src" id="pCredit"></p>
+          <div class="row marks">
+            <button class="btn good" id="pGot">✓ Угадал</button>
+            <button class="btn bad" id="pMiss">✗ Не угадал</button>
+            <button class="btn ghost" id="pNext">Дальше →</button>
+          </div>
+        </div>
+        <p class="muted" id="pRound"></p>
+      </article>
+    </div>
+    <div id="pGallery" class="gallery" hidden></div>
+  </section>
+
+  <!-- ============ FILMS ============ -->
+  <section id="tab-films" class="tab" role="tabpanel">
+    <div class="panel">
+      <div class="controls">
+        <label>Показать <select id="fKind">
+          <option value="all">всё</option><option value="ru">наши</option><option value="foreign">зарубежные</option><option value="series">сериалы</option>
+        </select></label>
+        <input type="search" id="fSearch" placeholder="Поиск: фильм, актёр, цитата">
+      </div>
+      <p class="muted" id="fCount"></p>
+    </div>
+    <div id="fList" class="films"></div>
+  </section>
+
+  <!-- ============ DOCS ============ -->
+  <section id="tab-cheat" class="tab" role="tabpanel">
+    <div class="panel"><input type="search" id="cSearch" placeholder="Поиск по шпаргалке: снег, Рудольф, 1924…"><p class="muted" id="cCount"></p></div>
+    <article class="doc" id="cheatDoc"><p class="muted">Загрузка…</p></article>
+  </section>
+  <section id="tab-format" class="tab" role="tabpanel">
+    <article class="doc" id="formatDoc"><p class="muted">Загрузка…</p></article>
+  </section>
+</main>
+
+<footer class="foot">Неофициальный учебный проект команды. Картины — Wikimedia Commons (общественное достояние или свободные лицензии, подписи у каждой). Видео встроены с YouTube.</footer>
+<script src="app.js"></script>
+</body>
+</html>
