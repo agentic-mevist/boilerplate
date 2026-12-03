@@ -23,6 +23,10 @@ data/films.json     фильмы и сериалы
 data/q_fixes.json   ручные правки и удаления вопросов (необязательно)
 content/*.md        шпаргалки и формат
 research/           бриф, образцы вопросов MozgoQuiz, дайджест базы ЧГК
+scripts/q_written.py, q_written_more.py   вопросы по природе, спорту, итогам года, кино, картинам, музыке → data/q_*.json
+scripts/songs_catalog.py     песни → data/songs.json (YouTube id проверены через oEmbed)
+scripts/films_catalog.py     фильмы → data/films.json (трейлеры и сцены)
+scripts/paintings_catalog.py картины → data/paintings.json (только те, чьи файлы есть в site/img)
 scripts/build.py    data + content → site/*.json, site/cheat.html, site/format.html
 site/               статический сайт
 functions/          парольная защита (Pages Functions)
@@ -32,6 +36,8 @@ functions/          парольная защита (Pages Functions)
 
 ```bash
 pip install markdown
+cd scripts && python3 q_written.py && cd ..
+python3 scripts/paintings_catalog.py
 python3 scripts/build.py
 npx wrangler pages deploy site --project-name zima-study --branch main   # из корня проекта, чтобы подхватилась папка functions/
 ```
