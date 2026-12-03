@@ -92,7 +92,7 @@
       $('#qDeck').textContent = '';
       return;
     }
-    qCur = Q.find(q => q.id === qDeck.shift());
+    { const id = qDeck.shift(); qCur = Q.find(q => q.id === id); }
     renderQ();
   }
   function metaHTML(q) {
@@ -182,7 +182,7 @@
     const ok = new Set(p.map(s => s.id));
     while (mDeck.length && !ok.has(mDeck[0])) mDeck.shift();
     if (!mDeck.length) { stopMusic(); mCur = null; mDeckKey = ''; $('#mPlaceholder').textContent = p.length ? 'Круг пройден! Жмите ещё раз — начнётся новый.' : 'Нет треков для этих настроек'; $('#mAnswer').hidden = true; return; }
-    mCur = SONGS.find(s => s.id === mDeck.shift());
+    { const id = mDeck.shift(); mCur = SONGS.find(s => s.id === id); }
     const st = startFor(mCur, $('#mStart').value), len = +$('#mLen').value;
     mSrc = yt(mCur.yt, st, len ? st + len : 0, '&controls=0&disablekb=1&fs=0');
     mPlay();
@@ -228,7 +228,7 @@
     const p = pPool(), key = $('#pWhich').value;
     if (key !== pDeckKey) { pDeck = shuffle(p.map(x => x.id)); pDeckKey = key; pDeckTotal = pDeck.length; }
     if (!pDeck.length) { pCur = null; $('#pImg').removeAttribute('src'); $('#pAnswer').hidden = true; $('#pRound').innerHTML = p.length ? 'Круг пройден! <button class="btn small primary" id="pAgain">Ещё круг</button>' : 'Нет картин для этих настроек'; if ($('#pAgain')) $('#pAgain').onclick = () => { pDeckKey = ''; pNext(); }; $('#pReveal').hidden = true; return; }
-    pCur = ART.find(x => x.id === pDeck.shift());
+    { const id = pDeck.shift(); pCur = ART.find(x => x.id === id); }
     $('#pImg').src = 'img/' + pCur.img; $('#pAnswer').hidden = true; $('#pReveal').hidden = false;
     $('#pAuthor').textContent = pCur.author_ru; $('#pTitle').textContent = pCur.title_ru;
     $('#pMeta').textContent = [pCur.title_orig && pCur.title_orig !== pCur.title_ru ? pCur.title_orig : '', pCur.year, pCur.museum].filter(Boolean).join(' · ');
@@ -270,7 +270,7 @@
       <p class="hook">❄ ${esc(f.hook)}</p>
       ${(f.trivia || []).length ? `<ul>${f.trivia.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${(f.quotes || []).length ? f.quotes.map(q => `<p class="q">«${esc(q.replace(/^«|»$/g, ''))}»</p>`).join('') : ''}
-      ${f.yt ? `<div class="row"><button class="btn small ghost play" data-yt="${esc(f.yt)}" data-s="${+f.scene_start || 0}">▶ ${esc(f.yt_kind || 'видео')}</button></div>` : ''}
+      ${(f.yt || (f.scenes || []).length) ? `<div class="row">${f.yt ? `<button class="btn small ghost play" data-yt="${esc(f.yt)}" data-s="0">▶ видео</button>` : ''}${(f.scenes || []).map(c => `<button class="btn small ghost play" data-yt="${esc(c.yt)}" data-s="${+c.s || 0}">▶ ${esc(c.label)}</button>`).join('')}</div>` : ''}
     </div>`).join('');
     $('#fList').querySelectorAll('.play').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('.film .player').forEach(p => p.remove());

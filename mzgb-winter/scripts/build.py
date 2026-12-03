@@ -21,11 +21,9 @@ TOUR_FIX = {'music': 'text'}  # non-audio questions about music live in the text
 SETS = [('nature', 'Природа, наука, география, история'), ('culture', 'Праздники, традиции, еда, мультфильмы'),
         ('film', 'Кино и сериалы'), ('art', 'Картины и литература'), ('sport', 'Зимний спорт и Олимпиада-2026'),
         ('news', 'Итоги 2026 года'), ('music', 'Музыка'), ('chgk', 'Из базы ЧГК')]
-CHEATS = [('cheat_top.md', None), ('cheat_nature.md', 'Природа, наука, география, история'),
-          ('cheat_culture.md', 'Праздники, традиции, еда, мультфильмы'), ('cheat_films.md', 'Кино и сериалы'),
-          ('cheat_art.md', 'Картины и литература'), ('cheat_music.md', 'Музыка'),
-          ('cheat_sport.md', 'Зимний спорт и Олимпиада-2026'), ('cheat_news.md', 'Итоги 2026 года'),
-          ('../research/chgk_winter_digest.md', 'Вечнозелёные зимние факты из базы ЧГК')]
+# hand-written cheat files; after them come sections generated from the data (see auto_cheats)
+CHEATS = [('cheat_top.md', 'Самое важное')]
+DIGEST = ('../research/chgk_winter_digest.md', 'Вечнозелёные зимние факты из базы ЧГК')
 
 problems = []
 
@@ -63,7 +61,8 @@ def norm_q(q, set_id):
             problems.append(f"{q['id']}: image {q['img']} missing")
             q['img'] = None
     if q['tour'] == 'picture' and not q.get('img'):
-        q['tour'] = 'text'  # a picture question without its picture is still a question
+        problems.append(f"{q['id']}: picture question without image dropped")
+        return None  # it refers to «этот рисунок», so it makes no sense as text
     if not q['q'] or not q['a']:
         problems.append(f"{q.get('id')}: empty question or answer")
         return None
@@ -101,23 +100,58 @@ def md_html(text):
     return markdown.markdown(text, extensions=['tables', 'sane_lists'])
 
 
-def cheat():
-    parts, toc = [], []
-    for fn, title in CHEATS:
-        p = CONTENT / fn
-        if not p.exists():
+def md_file(fn):
+    p = CONTENT / fn
+    if not p.exists():
+        return None
+    text = p.read_text(encoding='utf-8')
+    # each file becomes one big section; its own headings shift one level down
+    text = re.sub(r'^# .*\n', '', text, count=1, flags=re.M)
+    text = re.sub(r'^(#{2,5}) ', lambda m: '#' + m.group(1) + ' ', text, flags=re.M)
+    return md_html(text)
+
+
+E = html.escape
+
+
+def auto_cheats(qs, songs, arts, films):
+    """Sections built from the data: every answer with its fact, plus films, songs and paintings tables."""
+    out = []
+    for set_id, title in SETS:
+        items = [q for q in qs if q['set'] == set_id]
+        if not items:
             continue
-        text = p.read_text(encoding='utf-8')
-        # each file becomes one big section; its own headings shift one level down
-        text = re.sub(r'^# .*\n', '', text, count=1, flags=re.M)
-        text = re.sub(r'^(#{2,5}) ', lambda m: '#' + m.group(1) + ' ', text, flags=re.M)
-        body = md_html(text)
-        if title:
-            sid = slug(title)
-            toc.append(f'<a href="#{sid}">{html.escape(title)}</a>')
-            parts.append(f'<h2 id="{sid}">{html.escape(title)}</h2>\n{body}')
-        else:
-            parts.append(body)
+        by_topic = {}
+        for q in items:
+            by_topic.setdefault(q['topic'], []).append(q)
+        body = []
+        for topic, lst in sorted(by_topic.items(), key=lambda kv: -len(kv[1])):
+            lis = ''.join(f"<li><b>{E(q['a'])}</b>{' — ' + E(q['fact']) if q['fact'] else ''}</li>" for q in lst)
+            body.append(f'<h4>{E(topic.capitalize())}</h4><ul>{lis}</ul>')
+        out.append((f'{title}: ответы и факты', ''.join(body)))
+    rows = ''.join(f"<tr><td><b>{E(f['title_ru'])}</b>{'<br><span class=muted>' + E(f['title_orig']) + '</span>' if f.get('title_orig') else ''}</td>"
+                   f"<td>{f['year']}</td><td>{E(f.get('director') or '')}</td><td>{E(f.get('hook') or '')}"
+                   f"{''.join('<br>«' + E(c) + '»' for c in f.get('quotes') or [])}</td></tr>" for f in films)
+    out.append(('Фильмы и сериалы: кратко', f'<table><thead><tr><th>Фильм</th><th>Год</th><th>Режиссёр</th><th>О чём и цитаты</th></tr></thead><tbody>{rows}</tbody></table>'))
+    rows = ''.join(f"<tr><td><b>{E(s['artist'])}</b></td><td>{E(s.get('title_ru') or s['title'])}{'<br><span class=muted>' + E(s['title']) + '</span>' if s.get('title_ru') and s['title_ru'] != s['title'] else ''}</td>"
+                   f"<td>{s.get('year') or ''}</td><td>{E(s.get('film') or '')}</td></tr>" for s in sorted(songs, key=lambda s: (s.get('artist') or '').lower()))
+    out.append(('Песни и музыка: кто исполняет', f'<table><thead><tr><th>Исполнитель / композитор</th><th>Песня</th><th>Год</th><th>Фильм</th></tr></thead><tbody>{rows}</tbody></table>'))
+    rows = ''.join(f"<tr><td><b>{E(a['author_ru'])}</b></td><td>{E(a['title_ru'])}</td><td>{a['year']}</td><td>{E(a.get('museum') or '')}</td></tr>" for a in arts)
+    out.append(('Картины: кто написал', f'<table><thead><tr><th>Художник</th><th>Картина</th><th>Год</th><th>Где</th></tr></thead><tbody>{rows}</tbody></table>'))
+    return out
+
+
+def cheat(qs, songs, arts, films):
+    sections = [(title, md_file(fn)) for fn, title in CHEATS]
+    sections += auto_cheats(qs, songs, arts, films)
+    sections.append((DIGEST[1], md_file(DIGEST[0])))
+    parts, toc = [], []
+    for title, body in sections:
+        if not body:
+            continue
+        sid = slug(title)
+        toc.append(f'<a href="#{sid}">{E(title)}</a>')
+        parts.append(f'<h2 id="{sid}">{E(title)}</h2>\n{body}')
     head = '<h1>Шпаргалка: зима обо всём</h1>\n<nav class="toc">' + ''.join(toc) + '</nav>\n'
     return head + '\n'.join(parts)
 
@@ -142,7 +176,7 @@ def main():
     films = load(DATA / 'films.json', []) or []
     (SITE / 'films.json').write_text(json.dumps(films, ensure_ascii=False), encoding='utf-8')
 
-    (SITE / 'cheat.html').write_text(cheat(), encoding='utf-8')
+    (SITE / 'cheat.html').write_text(cheat(qs, songs, arts, films), encoding='utf-8')
     if (CONTENT / 'format.md').exists():
         (SITE / 'format.html').write_text(md_html((CONTENT / 'format.md').read_text(encoding='utf-8')), encoding='utf-8')
 
