@@ -304,6 +304,19 @@
   "credit": "Винсент ван Гог, 1888. Wikimedia Commons, общественное достояние"
  },
  {
+  "id": "pnt-026",
+  "img": "art-turner-hannibal.jpg",
+  "author_ru": "Уильям Тёрнер",
+  "title_ru": "Снежная буря: Ганнибал и его армия переходят Альпы",
+  "title_orig": "Snow Storm: Hannibal and his Army Crossing the Alps",
+  "year": 1812,
+  "museum": "Тейт Британия, Лондон",
+  "hooks": [
+   "Вихрь снежной бури закручивается над войском; самого Ганнибала со слоном почти не видно."
+  ],
+  "credit": "Уильям Тёрнер, 1812. Wikimedia Commons, общественное достояние"
+ },
+ {
   "id": "pnt-027",
   "img": "art-monet-argenteuil.jpg",
   "author_ru": "Клод Моне",
