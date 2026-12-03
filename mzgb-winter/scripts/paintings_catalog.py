@@ -100,13 +100,20 @@ P = [
 ]
 
 
+# Photos/scans of public-domain paintings that Commons lists under a CC licence: credit the photographer.
+CREDIT = {
+    'art-sisley.jpg': 'Альфред Сислей, 1878. Фото: Sailko, CC BY 3.0, Wikimedia Commons',
+    'art-levitan-march.jpg': 'Исаак Левитан, 1895. Скан: paukrus (Flickr), CC BY-SA 2.0, Wikimedia Commons',
+}
+
+
 def main():
     out = []
     for i, (img, author, title, orig, year, museum, hooks) in enumerate(P, 1):
         if not (ROOT / 'site' / 'img' / img).exists():
             continue  # not downloaded yet
         out.append(dict(id=f'pnt-{i:03d}', img=img, author_ru=author, title_ru=title, title_orig=orig, year=year, museum=museum,
-                        hooks=hooks, credit=f'{author}, {year}. {PD}'))
+                        hooks=hooks, credit=CREDIT.get(img, f'{author}, {year}. {PD}')))
     (ROOT / 'data' / 'paintings.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     print(len(out), 'paintings')
 
